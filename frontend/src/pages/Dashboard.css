@@ -1,0 +1,272 @@
+/* DASHBOARD STYLES */
+
+.dash-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #1e3c72, #2a5298);
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+}
+
+.dash-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-size: 20px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* ========================= NAVBAR ========================= */
+.dash-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 36px;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00eaff, #5b86e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.nav-btn {
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: rgba(0,234,255,0.1);
+    border-color: #00eaff;
+    color: #00eaff;
+}
+
+.nav-btn.logout {
+    border-color: rgba(255,77,77,0.4);
+    color: #ff4d4d;
+}
+
+.nav-btn.logout:hover {
+    background: rgba(255,77,77,0.1);
+}
+
+/* ========================= CONTENT ========================= */
+.dash-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.dash-title h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.dash-title span {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+}
+
+/* ========================= STAT CARDS ========================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px 22px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    border-color: rgba(0,234,255,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.stat-icon {
+    font-size: 28px;
+}
+
+.stat-val {
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========================= CHARTS ========================= */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.chart-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+}
+
+.chart-card.wide {
+    width: 100%;
+}
+
+.chart-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    margin: 0 0 20px;
+}
+
+/* ========================= TOP TABLE ========================= */
+.top-table-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+}
+
+.top-table-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    margin: 0 0 18px;
+}
+
+.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.mini-table th {
+    padding: 10px 14px;
+    text-align: left;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.mini-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.85);
+}
+
+.mini-table tbody tr:last-child td { border-bottom: none; }
+
+.mini-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+.mini-cat {
+    background: rgba(91,134,229,0.2);
+    border: 1px solid rgba(91,134,229,0.4);
+    color: #a0b8ff;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.mini-score {
+    display: inline-block;
+    border: 1px solid;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ========================= EMPTY STATE ========================= */
+.empty-dash {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+}
+
+.empty-dash h3 {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.empty-dash p {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.add-btn-dash {
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #00eaff, #5b86e5);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn-dash:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px rgba(0,234,255,0.4);
+}
+
+@media (max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .charts-grid { grid-template-columns: 1fr; }
+    .dash-nav { flex-direction: column; gap: 12px; }
+}
+
+@media (max-width: 600px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .nav-links { flex-wrap: wrap; justify-content: center; }
+}
