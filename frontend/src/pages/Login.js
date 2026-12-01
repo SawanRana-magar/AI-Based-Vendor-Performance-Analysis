@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "../services/api";
 import "../Auth.css";
 
 function Login() {
@@ -15,7 +15,7 @@ function Login() {
     setError("");
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:5000/auth/login", form);
+      const res = await loginUser(form);
       localStorage.setItem("token", res.data.token);
       navigate("/dashboard");
     } catch (err) {

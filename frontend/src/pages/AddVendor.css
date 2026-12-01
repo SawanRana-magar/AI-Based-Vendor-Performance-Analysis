@@ -378,12 +378,14 @@
     background: rgba(255,255,255,0.05);
     border-radius: 20px;
     border: 1px solid rgba(255,255,255,0.08);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     backdrop-filter: blur(16px);
 }
 
 .vendor-table {
     width: 100%;
+    min-width: 1250px;
     border-collapse: collapse;
     font-size: 14px;
 }
@@ -403,11 +405,29 @@
     border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
+.vendor-table th.ai-score-heading {
+    color: #fff;
+    background: rgba(0, 234, 255, 0.16);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.ai-score-heading span {
+    color: #00eaff;
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
 .vendor-table td {
     padding: 14px 18px;
     border-bottom: 1px solid rgba(255,255,255,0.05);
     color: rgba(255,255,255,0.85);
     vertical-align: middle;
+}
+
+.vendor-table td.ai-score-cell {
+    background: #14243f;
+    text-align: center;
 }
 
 .vendor-table tbody tr:hover {
@@ -424,6 +444,26 @@
     border-radius: 20px;
     font-weight: 700;
     font-size: 13px;
+}
+
+.score-pill.ai-score-pill {
+    min-width: 54px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 0 16px currentColor;
+    font-variant-numeric: tabular-nums;
+}
+
+.ai-score-scale {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 10px;
+    font-weight: 600;
 }
 
 .cat-badge {

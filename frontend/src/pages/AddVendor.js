@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { addVendor, predictVendor } from "../services/api";
 import "./AddVendor.css";
 
 const CATEGORIES = ["Technology", "Manufacturing", "Logistics", "Healthcare", "Retail", "Finance", "General"];
@@ -8,8 +8,8 @@ const CATEGORIES = ["Technology", "Manufacturing", "Logistics", "Healthcare", "R
 function AddVendor() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    name: "", email: "", category: "General",
-    reliability: 50, quality: 50, leadTime: 50, costEfficiency: 50,
+    name: "", email: "", category: "General", location: "India",
+    reliability: 50, quality: 50, leadTime: 7, costEfficiency: 50,
     pastPerformance: 50, scalability: 50, customerSatisfaction: 50,
     defectRate: 5, onTimeDelivery: 90
   });
@@ -24,17 +24,11 @@ function AddVendor() {
 
   const handlePredict = async () => {
     try {
-      const { reliability, quality, leadTime, costEfficiency, pastPerformance, scalability, customerSatisfaction, defectRate, onTimeDelivery } = form;
-      const res = await axios.post("http://localhost:5000/ml/predict", {
-        reliability: Number(reliability), quality: Number(quality),
-        leadTime: Number(leadTime), costEfficiency: Number(costEfficiency),
-        pastPerformance: Number(pastPerformance), scalability: Number(scalability),
-        customerSatisfaction: Number(customerSatisfaction), defectRate: Number(defectRate),
-        onTimeDelivery: Number(onTimeDelivery)
-      });
+      const values = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, key === "name" || key === "email" || key === "category" || key === "location" ? value : Number(value)]));
+      const res = await predictVendor(values);
       setPrediction(res.data);
-    } catch {
-      setError("Prediction failed. Make sure the server is running.");
+    } catch (err) {
+      setError(err.response?.data?.message || "Prediction failed. Train the models and check the server.");
     }
   };
 
@@ -44,8 +38,7 @@ function AddVendor() {
     if (!form.name || !form.email) { setError("Name and email are required."); return; }
     setLoading(true);
     try {
-      const token = localStorage.getItem("token");
-      await axios.post("http://localhost:5000/vendor/add", {
+      await addVendor({
         ...form,
         reliability: Number(form.reliability),
         quality: Number(form.quality),
@@ -56,10 +49,10 @@ function AddVendor() {
         customerSatisfaction: Number(form.customerSatisfaction),
         defectRate: Number(form.defectRate),
         onTimeDelivery: Number(form.onTimeDelivery)
-      }, { headers: { Authorization: `Bearer ${token}` } });
+      });
       navigate("/vendors");
     } catch (err) {
-      setError("Failed to add vendor. Check server.");
+      setError(err.response?.data?.message || "Failed to add vendor. Check server and model status.");
     }
     setLoading(false);
   };
@@ -71,18 +64,18 @@ function AddVendor() {
     return "#ff4d4d";
   };
 
-  const Slider = ({ label, name, value }) => (
+  const Slider = ({ label, name, value, min = 0, max = 100 }) => (
     <div className="slider-group">
       <div className="slider-header">
         <span>{label}</span>
         <span className="slider-val">{value}</span>
       </div>
       <input
-        type="range" min="0" max="100" name={name}
+        type="range" min={min} max={max} name={name}
         value={value} onChange={handleChange}
         className="slider"
       />
-      <div className="slider-labels"><span>0</span><span>100</span></div>
+      <div className="slider-labels"><span>{min}</span><span>{max}</span></div>
     </div>
   );
 
@@ -107,6 +100,11 @@ function AddVendor() {
           </div>
 
           <div className="form-group">
+            <label>Location (country)</label>
+            <input type="text" name="location" placeholder="e.g. India" value={form.location} onChange={handleChange} />
+          </div>
+
+          <div className="form-group">
             <label>Category</label>
             <select name="category" value={form.category} onChange={handleChange} className="select-input">
               {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -118,7 +116,7 @@ function AddVendor() {
             <div className="sliders-grid">
               <Slider label="Reliability" name="reliability" value={form.reliability} />
               <Slider label="Quality" name="quality" value={form.quality} />
-              <Slider label="Delivery Time (lower = better)" name="leadTime" value={form.leadTime} />
+              <Slider label="Delivery Time in days (lower = better)" name="leadTime" value={form.leadTime} min={2} max={12} />
               <Slider label="Cost Efficiency" name="costEfficiency" value={form.costEfficiency} />
               <Slider label="Past Performance" name="pastPerformance" value={form.pastPerformance} />
               <Slider label="Scalability" name="scalability" value={form.scalability} />
@@ -132,29 +130,15 @@ function AddVendor() {
             🤖 Preview AI Score
           </button>
 
-          {prediction && (
-            <div className="prediction-card">
-              <div className="score-circle" style={{ borderColor: getScoreColor(prediction.score) }}>
-                <span className="score-number" style={{ color: getScoreColor(prediction.score) }}>{prediction.score}</span>
-                <span className="score-label">/ 100</span>
+          {prediction && <div className="stats-grid">
+            {Object.entries(prediction.predictions || {}).map(([key, value]) => (
+              <div className="stat-card" key={key}>
+                <strong>{key === "random_forest" ? "Random Forest" : "Histogram Gradient Boosting"}</strong>
+                <div className="score-number" style={{ color: getScoreColor(value.score) }}>{value.score} / 100</div>
+                <span>{value.rating}</span>
               </div>
-              <div className="prediction-details">
-                <div className="rating-badge" style={{ backgroundColor: getScoreColor(prediction.score) + "22", color: getScoreColor(prediction.score), border: `1px solid ${getScoreColor(prediction.score)}` }}>
-                  {prediction.rating}
-                </div>
-                {prediction.breakdown && (
-                  <div className="breakdown-grid">
-                    {Object.entries(prediction.breakdown).map(([key, val]) => (
-                      <div key={key} className="breakdown-item">
-                        <span>{key.replace("_", " ").replace(/\b\w/g, c => c.toUpperCase())}</span>
-                        <span>{val}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+            ))}
+          </div>}
 
           {error && <p className="form-error">{error}</p>}
 

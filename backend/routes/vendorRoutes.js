@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const authMiddleware = require("../middleware/authMiddleware");
 const {
     addVendor,
     getAllVendors,
@@ -9,6 +10,7 @@ const {
     getDashboardStats
 } = require("../controllers/vendorController");
 
+router.use(authMiddleware);
 router.post("/add", addVendor);
 router.get("/all", getAllVendors);
 router.get("/stats", getDashboardStats);

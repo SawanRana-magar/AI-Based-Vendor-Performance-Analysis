@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { getAllVendors, getDashboardStats } from "../services/api";
 import {
   Chart as ChartJS,
   CategoryScale, LinearScale, BarElement, PointElement,
@@ -24,8 +24,8 @@ function Dashboard() {
     const fetchData = async () => {
       try {
         const [statsRes, vendorsRes] = await Promise.all([
-          axios.get("http://localhost:5000/vendor/stats"),
-          axios.get("http://localhost:5000/vendor/all")
+          getDashboardStats(),
+          getAllVendors()
         ]);
         setStats(statsRes.data);
         setVendors(vendorsRes.data);
@@ -36,11 +36,6 @@ function Dashboard() {
     };
     fetchData();
   }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
 
   const getScoreColor = (score) => {
     if (score >= 80) return "#00ff9f";
@@ -177,8 +172,8 @@ function Dashboard() {
           <div className="stat-card">
             <div className="stat-icon">📊</div>
             <div className="stat-info">
-              <div className="stat-val" style={{ color: getScoreColor(stats?.avgScore ?? 0) }}>
-                {stats?.avgScore ?? 0}
+              <div className="stat-val avg-score-value" style={{ color: getScoreColor(stats?.avgScore ?? 0) }}>
+                {stats?.avgScore ?? 0}<span>/100</span>
               </div>
               <div className="stat-label">Avg AI Score</div>
             </div>
@@ -256,10 +251,11 @@ function Dashboard() {
                         <td style={{ color: "rgba(255,255,255,0.4)" }}>#{i + 1}</td>
                         <td>{v.name}</td>
                         <td><span className="mini-cat">{v.category}</span></td>
-                        <td>
-                          <span className="mini-score" style={{ color, borderColor: color, backgroundColor: color + "22" }}>
+                        <td className="mini-score-cell">
+                          <span className="mini-score prominent-mini-score" style={{ color, borderColor: color, backgroundColor: color + "22" }}>
                             {v.performanceScore}
                           </span>
+                          <span className="mini-score-scale">/ 100</span>
                         </td>
                         <td style={{ color }}>{rating}</td>
                       </tr>

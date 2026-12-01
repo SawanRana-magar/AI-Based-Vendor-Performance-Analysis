@@ -18,6 +18,20 @@ pnpm-debug.log*
 .env.development.local
 .env.test.local
 .env.production.local
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+!.env.example
+!**/.env.example
+
+# Python environments/cache and locally trained model artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+ml_model/artifacts/
 
 # OS files
 .DS_Store

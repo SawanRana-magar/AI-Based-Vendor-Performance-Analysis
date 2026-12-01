@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { deleteVendor, getAllVendors } from "../services/api";
 import "./AddVendor.css";
 
 function VendorList() {
@@ -8,7 +8,7 @@ function VendorList() {
   const [loading, setLoading] = useState(true);
   const fetchVendors = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/vendor/all");
+      const res = await getAllVendors();
       setVendors(res.data);
     } catch {
       console.error("Failed to fetch vendors");
@@ -21,10 +21,7 @@ function VendorList() {
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this vendor?")) return;
     try {
-      const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5000/vendor/${id}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await deleteVendor(id);
       fetchVendors();
     } catch {
       alert("Failed to delete vendor.");
@@ -77,6 +74,7 @@ function VendorList() {
             <thead>
               <tr>
                 <th>Vendor Name</th>
+                <th className="ai-score-heading">AI Score <span>/ 100</span></th>
                 <th>Category</th>
                 <th>Reliability</th>
                 <th>Quality</th>
@@ -87,7 +85,6 @@ function VendorList() {
                 <th>Defect Rate</th>
                 <th>On-Time Del.</th>
                 <th>Delivery Time</th>
-                <th>AI Score</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -98,6 +95,16 @@ function VendorList() {
                     <div style={{ fontWeight: 600 }}>{v.name}</div>
                     <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.4)" }}>{v.email}</div>
                   </td>
+                  <td className="ai-score-cell">
+                    <span className="score-pill ai-score-pill" style={{
+                      backgroundColor: getScoreColor(v.performanceScore) + "22",
+                      color: getScoreColor(v.performanceScore),
+                      border: `1px solid ${getScoreColor(v.performanceScore)}`
+                    }}>
+                      {v.performanceScore}
+                    </span>
+                    <span className="ai-score-scale">/ 100</span>
+                  </td>
                   <td><span className="cat-badge">{v.category}</span></td>
                   <td>{v.reliability}%</td>
                   <td>{v.quality}%</td>
@@ -107,16 +114,7 @@ function VendorList() {
                   <td>{v.customerSatisfaction}%</td>
                   <td>{v.defectRate}%</td>
                   <td>{v.onTimeDelivery}%</td>
-                  <td>{v.leadTime}%</td>
-                  <td>
-                    <span className="score-pill" style={{
-                      backgroundColor: getScoreColor(v.performanceScore) + "22",
-                      color: getScoreColor(v.performanceScore),
-                      border: `1px solid ${getScoreColor(v.performanceScore)}`
-                    }}>
-                      {v.performanceScore}
-                    </span>
-                  </td>
+                  <td>{v.leadTime} days</td>
                   <td>
                     <div className="action-btns">
                       <button className="del-btn" onClick={() => handleDelete(v._id)}>🗑 Delete</button>

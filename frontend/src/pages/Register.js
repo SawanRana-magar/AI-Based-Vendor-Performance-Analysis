@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { registerUser } from "../services/api";
 import "../Auth.css";
 
 function Register() {
@@ -45,7 +45,7 @@ function Register() {
     }
     setLoading(true);
     try {
-      await axios.post("http://localhost:5000/auth/signup", form);
+      await registerUser(form);
       navigate("/login");
     } catch (err) {
       const msg = err.response?.data?.message;

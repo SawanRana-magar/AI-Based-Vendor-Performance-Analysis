@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { getRecommendation } from "../services/api";
 import "./Dashboard.css"; // Reuse dashboard styles for cards
 
 function Recommend() {
@@ -9,7 +9,7 @@ function Recommend() {
   useEffect(() => {
     const fetchVendors = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/vendor/all");
+        const res = await getRecommendation();
         setVendors(res.data);
       } catch (err) {
         console.error("Fetch error:", err);

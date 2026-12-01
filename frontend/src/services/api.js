@@ -7,7 +7,7 @@ import axios from "axios";
 
 // Base URL for backend
 const API = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: process.env.REACT_APP_API_URL || "http://localhost:5000",
 });
 
 // Attach JWT token to every request automatically
@@ -33,5 +33,9 @@ export const getDashboardStats = () => API.get("/vendor/stats");
 // ========== ML ==========
 export const predictVendor = (data) => API.post("/ml/predict", data);
 export const getRecommendation = () => API.get("/ml/recommend");
+export const getHealth = () => API.get("/health");
+export const getModelStatus = () => API.get("/ml/status");
+export const retrainModels = () => API.post("/ml/retrain");
+export const importDataset = () => API.post("/ml/dataset/import");
 
 export default API;
